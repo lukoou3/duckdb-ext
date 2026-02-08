@@ -1,0 +1,16 @@
+[package]
+name = "duckdb-ext"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+lto = true
+strip = true
+
+[dependencies]
+duckdb = { version = "1.4.4", features = ["vtab-loadable", "vscalar"] }
+duckdb-ext-macros = "0.1.0"
+libduckdb-sys = { version = "1.4.4", features = ["loadable-extension"] }
